@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<div class="text-center hero-section">
+    <h1 class="display-4">Find Your Next Adventure</h1>
+    <p>Explore breathtaking destinations and incredible tour packages.</p>
+    <div class="search-bar mt-4">
+        <form class="d-flex justify-content-center">
+            <input class="form-control me-2" type="search" placeholder="Search destinations, tours..." aria-label="Search" style="max-width: 500px;">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+</div>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Popular Destinations</h2>
+    <div class="row card-animation-container">
+        @foreach (var tour in Model.Tours)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card animated-card">
+                    <img src="@tour.ImageUrl" class="card-img-top" alt="@tour.Title">
+                    <div class="card-body">
+                        <h5 class="card-title">@tour.Title</h5>
+                        @{
+                            // Split the description into words
+                            string[] words = tour.Description.Split(' ');
+
+                            // Take the first 8 words or fewer if the description is shorter
+                            string shortDescription = string.Join(" ", words.Take(8));
+                        }
+                        <p class="card-text">@tour.Description</p>
+                        <a asp-page="/Tours/Details" asp-route-id="@tour.Id" class="btn btn-primary">View Details</a>
+                    </div>
+          
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,84 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Hero Section Styling */
+.hero-section {
+    background: url('/images/hero_image1.jpg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 100px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    
+}
+
+.search-bar .form-control {
+    border-radius: 25px;
+    padding: 10px 20px;
+}
+
+.search-bar .btn {
+    border-radius: 25px;
+}
+
+/* Card animation container to create space for transforms */
+.card-animation-container {
+    padding-bottom: 50px;
+}
+
+/* Base style for the card with smooth transitions */
+.animated-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transform: scale(1); /* Initial state */
+}
+
+    /* Hover effect: make the card pop up slightly and glow */
+    .animated-card:hover {
+        transform: translateY(-10px) scale(1.05); /* Move up and slightly enlarge */
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* Add a more pronounced shadow */
+        z-index: 10; /* Bring the card to the front on hover */
+    }
+
+    /* This adds a ripple effect on the button on hover */
+    .animated-card .btn-primary {
+        transition: background-color 0.3s ease-in-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .animated-card .btn-primary:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .animated-card .btn-primary:hover:after {
+            transform: scale(30);
+        }
+
